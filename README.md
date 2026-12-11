@@ -1,0 +1,10 @@
+# calamares-sunshine
+
+[Calamares](https://calamares.io) 3.4.2 with the patches and modules of [Sunshine OS](https://github.com/tak0dan/SunshineOS).
+It replaces `calamares` (`provides=calamares`, `conflicts=calamares`), so install it only when you want these changes.
+
+Patches (`patches/`): partition legend uses the theme's text colour, the swap page gets the size of the root partition, the "erase disk" filesystem box shows the real default, pages scroll and the window never grows past the screen (the Install button stays reachable on small screens), plus the EFI/swap disk picture.
+Modules (`modules/`): `sunshinestars` (star-map picker), `sunshinedbpass`, `sunshineswap`; the upgrade page comes from `sunshine-upgrade`.
+
+Calamares is GPL-3.0-or-later; so are these files. Version tags look like `v3.4.2-14` (upstream version, package release).
+AUR: `calamares-sunshine`.
