@@ -3,14 +3,14 @@
 pkgname=calamares-sunshine
 _pkgname=calamares
 pkgver=3.4.2
-pkgrel=14
+pkgrel=15
 pkgdesc="Calamares installer with the Sunshine OS patches (pages scroll to fit the screen, EFI/swap disk picture, readable partition legend) and modules"
 url="https://github.com/tak0dan/calamares-sunshine"
 license=('GPL-3.0-or-later')
 arch=('x86_64')
 provides=("calamares=$pkgver")
 conflicts=('calamares')
-depends=('kcoreaddons' 'kpmcore' 'libpwquality' 'qt6-declarative' 'qt6-svg' 'yaml-cpp')
+depends=('kcoreaddons' 'kpmcore>=26.12' 'libpwquality' 'qt6-declarative' 'qt6-svg' 'yaml-cpp')
 makedepends=('git' 'extra-cmake-modules' 'libglvnd' 'ninja' 'qt6-tools' 'qt6-translations')
 source=("$_pkgname-$pkgver.tar.gz::https://codeberg.org/Calamares/calamares/releases/download/v$pkgver/calamares-$pkgver.tar.gz"
         "sunshine::git+$url.git#tag=v$pkgver-$pkgrel"
