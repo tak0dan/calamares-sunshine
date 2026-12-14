@@ -3,7 +3,7 @@
 pkgname=calamares-sunshine
 _pkgname=calamares
 pkgver=3.4.2
-pkgrel=16
+pkgrel=17
 pkgdesc="Calamares installer with the Sunshine OS patches (pages scroll to fit the screen, EFI/swap disk picture, readable partition legend) and modules"
 url="https://github.com/tak0dan/calamares-sunshine"
 license=('GPL-3.0-or-later')
