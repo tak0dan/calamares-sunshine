@@ -4,7 +4,7 @@
 It replaces `calamares` (`provides=calamares`, `conflicts=calamares`), so install it only when you want these changes.
 
 Patches (`patches/`): partition legend uses the theme's text colour, the swap page gets the size of the root partition, the "erase disk" filesystem box shows the real default, pages scroll and the window never grows past the screen (the Install button stays reachable on small screens), plus the EFI/swap disk picture.
-Modules (`modules/`): `sunshinestars` (star-map picker), `sunshinedbpass`, `sunshineswap`; the upgrade page comes from `sunshine-upgrade`.
+Modules (`modules/`): `sunshinestars` (star-map picker), `sunshineappsview` (Sun/Moon-aware software bundles), `sunshinedbpass`, and `sunshineswap`; the upgrade page comes from `sunshine-upgrade`. The Apps page follows the Starmap, preselects the selected Sun and Moons' packages, and keeps required dependencies selected. Eirwen's Nix app choices are saved for its Nix installer and never sent to Arch package operations.
 
 Calamares is GPL-3.0-or-later; so are these files. Version tags look like `v3.4.2-14` (upstream version, package release).
 AUR: `calamares-sunshine`.
