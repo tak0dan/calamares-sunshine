@@ -3,7 +3,7 @@
 pkgname=calamares-sunshine
 _pkgname=calamares
 pkgver=3.4.2
-pkgrel=23
+pkgrel=24
 pkgdesc="Calamares installer with the Sunshine OS patches (pages scroll to fit the screen, EFI/swap disk picture, readable partition legend) and modules"
 url="https://github.com/tak0dan/calamares-sunshine"
 license=('GPL-3.0-or-later')
@@ -14,7 +14,7 @@ depends=('kcoreaddons' 'kpmcore>=26.12' 'libpwquality' 'qt6-declarative' 'qt6-sv
 makedepends=('git' 'extra-cmake-modules' 'libglvnd' 'ninja' 'qt6-tools' 'qt6-translations')
 source=("$_pkgname-$pkgver.tar.gz::https://codeberg.org/Calamares/calamares/releases/download/v$pkgver/calamares-$pkgver.tar.gz"
         "sunshine::git+$url.git#tag=v$pkgver-$pkgrel"
-        "sunshine-upgrade::git+https://github.com/tak0dan/sunshine-upgrade.git#tag=v1.1.1")
+        "sunshine-upgrade::git+https://github.com/tak0dan/sunshine-upgrade.git#tag=v1.1.3")
 sha256sums=('733bbbb00dc9f84874bd5c22960952f317ea2537565431179fa2152b2fbfdccc' 'SKIP' 'SKIP')
 
 prepare() {
