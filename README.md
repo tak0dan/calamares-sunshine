@@ -8,3 +8,5 @@ Modules (`modules/`): `sunshinestars` (star-map picker), `sunshineappsview` (Sun
 
 Calamares is GPL-3.0-or-later; so are these files. Version tags look like `v3.4.2-14` (upstream version, package release).
 AUR: `calamares-sunshine`.
+
+The Starmap filter test runs the real Qt page offscreen and checks that changing stability or installation mode preserves Moon and option ticks while disabling Next for a filtered Sun. It also checks that missing `install-methods.json` data fails closed: `tests/run-starmap-filter-ui.sh`.
