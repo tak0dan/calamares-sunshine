@@ -138,7 +138,8 @@ int main( int argc, char** argv )
     require( page.valid() && onlineMoon->isChecked() && onlineOption->isChecked(), "restoring online-only must restore the same selected choices" );
 
     stability->setValue( 2 );
-    QTest::qWait( 100 );
+    for ( int wait = 0; wait < 50 && !QFile::exists( probeMarker ); ++wait )
+        QTest::qWait( 20 );
     require( QFile::exists( probeMarker ), "network-required Sun did not run the connectivity probe" );
     clickSun( page, "eirwen" );
     require( page.chosen() == "online-sun", "network-required Sun must remain disabled when the probe fails" );
