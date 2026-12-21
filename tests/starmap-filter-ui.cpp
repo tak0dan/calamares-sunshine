@@ -56,6 +56,16 @@ int main( int argc, char** argv )
     QApplication app( argc, argv );
     QTemporaryDir fixture;
     require( fixture.isValid(), "could not create fixture directory" );
+    const QByteArray originalPath = qgetenv( "PATH" );
+    const QString fakeBin = fixture.filePath( "bin" );
+    require( QDir().mkpath( fakeBin ), "could not create network-probe fixture" );
+    const QString probeMarker = fixture.filePath( "network-probe-called" );
+    const QString fakeCurl = fakeBin + "/curl";
+    writeFile( fakeCurl, ( "#!/bin/sh\nprintf called >" + probeMarker + "\nexit 7\n" ).toUtf8() );
+    require( QFile::setPermissions( fakeCurl, QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                                                QFileDevice::ExeOwner ),
+             "could not make fake network probe executable" );
+    qputenv( "PATH", ( fakeBin + ":" + QString::fromLocal8Bit( originalPath ) ).toLocal8Bit() );
     const QString flavors = fixture.filePath( "flavors" );
     require( QDir().mkpath( flavors ), "could not create flavors directory" );
     writeFile( flavors + "/beta-sun.json", R"json({
@@ -68,6 +78,10 @@ int main( int argc, char** argv )
       "color":"#ffc46b","x":0.7,"y":0.5,"moons":[{"id":"online-moon","name":"Online Moon","description":"bundle"}],
       "options":[{"id":"online-option","name":"Online Option","description":"setting"}]
     })json" );
+    writeFile( flavors + "/eirwen.json", R"json({
+      "id":"eirwen","name":"Eirwen","available":true,"stability":"alpha","network_required":true,"order":2,
+      "color":"#b8efff","x":0.5,"y":0.3,"moons":[],"options":[]
+    })json" );
     const QString methods = fixture.filePath( "install-methods.json" );
     writeFile( methods, R"json({
       "schema_version":1,"stability_levels":["stable","beta","alpha","preview"],"default_stability":"stable",
@@ -75,7 +89,7 @@ int main( int argc, char** argv )
         {"id":"online-and-offline","name":"Online and Offline installation","require":"offline","default":true},
         {"id":"online-only","name":"Only Online Installation","require":"online","default":false}
       ],
-      "suns":{"beta-sun":["online","offline"],"online-sun":["online"]}
+      "suns":{"beta-sun":["online","offline"],"online-sun":["online"],"eirwen":["online"]}
     })json" );
 
     StarMapPage page;
@@ -123,7 +137,14 @@ int main( int argc, char** argv )
     QApplication::processEvents();
     require( page.valid() && onlineMoon->isChecked() && onlineOption->isChecked(), "restoring online-only must restore the same selected choices" );
 
+    stability->setValue( 2 );
+    QTest::qWait( 100 );
+    require( QFile::exists( probeMarker ), "network-required Sun did not run the connectivity probe" );
+    clickSun( page, "eirwen" );
+    require( page.chosen() == "online-sun", "network-required Sun must remain disabled when the probe fails" );
+
     page.load( flavors, fixture.filePath( "missing-methods.json" ) );
     require( !page.valid(), "missing installation-method JSON must fail closed" );
+    qputenv( "PATH", originalPath );
     std::cout << "Starmap filter UI regression checks passed\n";
 }
