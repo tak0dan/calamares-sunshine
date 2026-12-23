@@ -1,3 +1,5 @@
+[English](README.md) | [Українська](README.uk.md) | [Español](README.es.md) | [Français](README.fr.md)
+
 # calamares-sunshine
 
 [Calamares](https://calamares.io) 3.4.2 with the patches and modules of [Sunshine OS](https://github.com/tak0dan/SunshineOS).
